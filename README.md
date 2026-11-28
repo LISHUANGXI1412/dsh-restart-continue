@@ -1,5 +1,7 @@
 # dsh-restart-continue
 
+> 如果这个插件帮到了你，欢迎给仓库点个 Star ⭐：https://github.com/LISHUANGXI1412/dsh-restart-continue
+
 让 DSH 里的 Agent 自己重启 DSH Desktop，并在新进程启动后**自动回到同一个会话继续对话**。
 
 > npm 包名：`dsh-restart-continue`（`dsh-restart` 已被他人占用，源码目录仍为 `E:\dsh的工作区\dsh-restart`）。
