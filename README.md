@@ -33,7 +33,7 @@ wscript（GUI 子系统，无控制台）
    └→ WScript.Shell.Run(..., 0, False) 隐藏启动 PowerShell worker
         ├─ 清掉 ELECTRON_RUN_AS_NODE（否则新进程变成 Node 模式秒退）
         ├─ 优雅 taskkill 主进程（WM_CLOSE）
-        ├─ closeToTray 只隐藏窗口 → forcing：先 kill Host，再 kill 主进程
+        ├─ closeToTray 只隐藏窗口 → forcing：先 kill 主进程，再 kill Host（避免 Host 先死被新版 DSH 判成崩溃）
         └─ 用原始命令行重新启动 DSH NEXT.exe
    ▼
 新进程启动，插件读到 hand-off 文件
@@ -81,7 +81,7 @@ Agent 侧约定：调用完工具后**正常结束本轮**，不要在本轮里�
 - **重启 = 整个 App 退出再启动**：窗口会关掉；正在跑的**其他**对话会被拒绝保护，但已经打开的其他会话页面会一起重载。
 - **10 分钟有效窗口**：超时后不会续聊（会话本身不受影响）。
 - **续聊是 user message**：会以用户消息出现在对话里。
-- **`closeToTray` 开启时**：优雅关闭会变成隐藏窗口，助手等 12 秒后强制结束进程再拉起。
+- **`closeToTray` 开启时**：优雅关闭会变成隐藏窗口，助手等超时后强制结束进程再拉起。**先后顺序很重要**：先结束 Electron 主进程，再结束 Host。DSH NEXT 2.0.27-next 起会把「Host 先以 exit code 1 退出」判成宿主崩溃并走失败恢复（会话不自动续跑），而主进程已经不在了就没人记录这次退出。
 
 ## 验证状态
 
